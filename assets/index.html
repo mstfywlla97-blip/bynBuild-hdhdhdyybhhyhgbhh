@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سيلمانا / Salmana</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --accent-red: #e50914;
+            --accent-blue: #0088cc;
+            --card-bg: #111;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding-bottom: 70px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            position: sticky;
+            top: 0;
+            background: #000;
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-circle {
+            width: 38px;
+            height: 38px;
+            background: #141414;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+        }
+
+        .brand-name {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .menu-btn, .settings-btn {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 260px;
+            height: 100%;
+            background-color: #141414;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+            transition: left 0.3s ease;
+            z-index: 1001;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .sidebar.active { left: 0; }
+
+        .dev-info {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ccc;
+            text-decoration: none;
+            margin: 12px 0;
+            font-size: 15px;
+            padding: 8px 10px;
+            background: #1d1d1d;
+            border-radius: 6px;
+        }
+
+        .social-icons a.disabled {
+            display: none;
+        }
+
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+
+        .hero-banner {
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            display: flex;
+            align-items: flex-end;
+            padding: 15px;
+            box-sizing: border-box;
+            background: linear-gradient(to top, rgba(0,0,0,0.92) 10%, transparent 65%);
+        }
+
+        .hero-content { z-index: 1; width: 100%; }
+        .hero-title { font-size: 20px; margin: 0 0 5px; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); }
+        .hero-rating { color: gold; margin-bottom: 10px; font-size: 14px; }
+        .hero-buttons { display: flex; gap: 10px; align-items: center; }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .btn-watch { background-color: var(--accent-red); color: white; }
+        .btn-yt {
+            background-color: #ff0000;
+            color: white;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            padding: 0;
+        }
+
+        .section-title { font-size: 17px; margin: 18px 15px 10px; }
+
+        .carousel {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 0 15px;
+        }
+
+        .carousel::-webkit-scrollbar { display: none; }
+
+        .card {
+            width: 135px;
+            background-color: #141414;
+            border-radius: 8px;
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: transform 0.25s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .card:hover { transform: scale(1.03); }
+        .card img { width: 100%; height: 155px; object-fit: cover; display: block; }
+        .card h4 { margin: 8px 6px; font-size: 13px; text-align: center; }
+        .card .cat-tag {
+            display: block;
+            text-align: center;
+            font-size: 10px;
+            color: #aaa;
+            margin-bottom: 8px;
+        }
+
+        .price-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(229, 9, 20, 0.92);
+            color: #fff;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 6px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 15px;
+        }
+
+        .category-card {
+            height: 95px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .category-overlay {
+            background: rgba(0, 0, 0, 0.62);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-weight: bold;
+            font-size: 16px;
+            text-align: center;
+            padding: 6px;
+            box-sizing: border-box;
+        }
+
+        .search-container { padding: 15px; }
+        .search-input {
+            width: 100%;
+            padding: 11px;
+            border-radius: 6px;
+            border: 1px solid #333;
+            background: #111;
+            color: white;
+            box-sizing: border-box;
+            margin-bottom: 12px;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: #000;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #222;
+            z-index: 999;
+        }
+
+        .nav-item {
+            color: #666;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+        }
+
+        .nav-item i { font-size: 18px; }
+        .nav-item.active { color: white; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.88);
+            z-index: 1002;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+            box-sizing: border-box;
+        }
+
+        .modal-content {
+            background: #111;
+            padding: 20px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 390px;
+            max-height: 88vh;
+            overflow-y: auto;
+            text-align: center;
+            position: relative;
+            border: 1px solid #282828;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            background: none;
+            border: none;
+            color: #ccc;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .modal-content input,
+        .modal-content select,
+        .modal-content textarea {
+            width: 100%;
+            padding: 9px;
+            margin: 6px 0;
+            box-sizing: border-box;
+            background: #222;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        .modal-btn {
+            background: var(--accent-red);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .modal-btn.secondary { background: #2b2b2b; }
+
+        .whatsapp-btn {
+            background: #25d366;
+            color: #000;
+            text-decoration: none;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 10px;
+            box-sizing: border-box;
+        }
+
+        .paid-fields { display: none; text-align: right; margin-top: 5px; }
+        .field-label { display: block; font-size: 12px; color: #ccc; margin-top: 8px; text-align: right; }
+
+        .admin-box {
+            background: #171717;
+            border: 1px solid #2b2b2b;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 12px;
+            text-align: right;
+        }
+
+        .admin-box h4 { margin: 0 0 8px; font-size: 14px; color: #fff; }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 8px 0 4px;
+            font-size: 13px;
+        }
+
+        .toggle-row input[type="checkbox"] { width: auto; margin: 0; }
+
+        .payment-info-box {
+            background: #1b1b1b;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 12px 0;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 15px;
+        }
+
+        .sub-grid .card { width: 100%; }
+        .account-box { padding: 20px; text-align: center; }
+
+        .player-wrap video,
+        .player-wrap iframe {
+            width: 100%;
+            height: 220px;
+            border: 0;
+            border-radius: 8px;
+            background: #000;
+        }
+
+        .row-btns { display: flex; gap: 8px; margin-top: 8px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <button class="menu-btn" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+            <div class="logo-circle"><i class="fa fa-play" style="color: red; font-size: 16px;"></i></div>
+            <span class="brand-name">سيلمانا / Salmana</span>
+        </div>
+        <button class="settings-btn" onclick="openModal('adminPanel')"><i class="fa fa-cog"></i></button>
+    </header>
+
+    <div class="sidebar" id="sidebar">
+        <button class="menu-btn" onclick="toggleSidebar()"><i class="fa fa-times" style="border: 2px solid white; border-radius: 50%; padding: 5px;"></i></button>
+        <div class="dev-info">
+            <h3>المطور أحمد علي</h3>
+        </div>
+        <div class="social-icons">
+            <a id="social-facebook" href="#"><i class="fa-brands fa-facebook"></i> فيسبوك</a>
+            <a id="social-instagram" href="#"><i class="fa-brands fa-instagram"></i> إنستغرام</a>
+            <a id="social-telegram" href="https://t.me"><i class="fa-brands fa-telegram"></i> تلغرام</a>
+            <a id="social-whatsapp1" href="https://wa.me/9647821291268"><i class="fa-brands fa-whatsapp"></i> واتساب 1</a>
+            <a id="social-whatsapp2" href="https://wa.me/9647732624795"><i class="fa-brands fa-whatsapp"></i> واتساب 2</a>
+        </div>
+    </div>
+
+    <main>
+        <!-- Home Section -->
+        <div id="home-section" class="page-section active">
+            <div class="hero-banner" style="background-image: url('https://picsum.photos/800/450?random=90');">
+                <div class="hero-content">
+                    <h2 class="hero-title">الفيلم الأحدث</h2>
+                    <div class="hero-rating"><i class="fa fa-star"></i> 4.8</div>
+                    <div class="hero-buttons">
+                        <button type="button" class="btn btn-watch" onclick="openPlayer('الفيلم الأحدث', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4')"><i class="fa fa-play"></i> مشاهدة</button>
+                        <a href="https://www.youtube.com" target="_blank" class="btn btn-yt"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-title">أفلام أجنبية</h3>
+            <div class="carousel" id="foreign-carousel"></div>
+
+            <h3 class="section-title">أفلام حروب</h3>
+            <div class="carousel" id="war-carousel"></div>
+
+            <h3 class="section-title">أفلام عراقية</h3>
+            <div class="carousel" id="iraqi-carousel"></div>
+
+            <h3 class="section-title">الأحدث (مجاني)</h3>
+            <div class="carousel" id="latest-carousel"></div>
+
+            <h3 class="section-title">الأكثر مشاهدة (اشتراك)</h3>
+            <div class="carousel" id="popular-carousel"></div>
+        </div>
+
+        <!-- Categories Section -->
+        <div id="categories-section" class="page-section">
+            <h3 class="section-title">الأقسام</h3>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterCategory('أفلام أجنبية')" style="background-image: url('https://picsum.photos/300/200?random=21');">
+                    <div class="category-overlay">أفلام أجنبية</div>
+                </div>
+                <div class="category-card" onclick="filterCategory('أفلام حروب')" style="background-image: url('https://picsum.photos/300/200?random=22');">
+                    <div class="category-overlay">أفلام حروب</div>
+                </div>
+                <div class="category-card" onclick="filterCategory('أفلام عراقية')" style="background-image: url('https://picsum.photos/300/200?random=23');">
+                    <div class="category-overlay">أفلام عراقية</div>
+                </div>
+                <div class="category-card" onclick="filterCategory('أكشن')" style="background-image: url('https://picsum.photos/300/200?random=3');">
+                    <div class="category-overlay">أكشن</div>
+                </div>
+                <div class="category-card" onclick="filterCategory('مضحك')" style="background-image: url('https://picsum.photos/300/200?random=4');">
+                    <div class="category-overlay">مضحك</div>
+                </div>
+                <div class="category-card" onclick="filterCategory('دراما')" style="background-image: url('https://picsum.photos/300/200?random=5');">
+                    <div class="category-overlay">دراما</div>
+                </div>
+                <div class="category-card" onclick="openSubscriptionModal('باقة المسلسلات التركية الخاصة', '5000', 'SuperKey / ZainCash', '9647821291268')" style="background-image: url('https://picsum.photos/300/200?random=9');">
+                    <span class="price-badge" style="top: 5px; left: 5px;"><i class="fa fa-lock"></i> 5000 د.ع</span>
+                    <div class="category-overlay">مسلسلات تركية مدفوعة</div>
+                </div>
+                <div class="category-card" onclick="filterCategory('مسلسلات أجنبية')" style="background-image: url('https://picsum.photos/300/200?random=10');">
+                    <div class="category-overlay">مسلسلات أجنبية</div>
+                </div>
+            </div>
+            <div class="sub-grid" id="category-results"></div>
+        </div>
+
+        <!-- Subscriptions Section -->
+        <div id="subscriptions-section" class="page-section">
+            <h3 class="section-title">الاشتراكات (محتوى مدفوع)</h3>
+            <div class="sub-grid" id="subscriptions-carousel"></div>
+        </div>
+
+        <!-- Search Section -->
+        <div id="search-section" class="page-section">
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن فيلم أو مسلسل..." oninput="renderSearch()">
+                <div class="sub-grid" id="search-results" style="padding:0;"></div>
+            </div>
+        </div>
+
+        <!-- Account Section -->
+        <div id="account-section" class="page-section">
+            <div class="account-box">
+                <h3 class="section-title">تفاصيل الحساب</h3>
+                <div id="userStatus">
+                    <p>أنت تتصفح حالياً كـ (زائر)</p>
+                    <button class="modal-btn" style="max-width: 200px; margin: auto;" onclick="openModal('userAuth')">تسجيل الدخول / إنشاء حساب</button>
+                </div>
+                <div id="userInfo" style="display:none;">
+                    <p>اسم المستخدم: <strong id="displayUsername"></strong></p>
+                    <button class="modal-btn" style="max-width: 200px; margin: auto; background-color: #333;" onclick="logoutUser()">تسجيل الخروج</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" onclick="showSection('home-section', this)"><i class="fa fa-home"></i><span>الرئيسية</span></a>
+        <a href="#" class="nav-item" onclick="showSection('categories-section', this)"><i class="fa fa-list"></i><span>الأقسام</span></a>
+        <a href="#" class="nav-item" onclick="showSection('subscriptions-section', this)"><i class="fa fa-crown"></i><span>الاشتراكات</span></a>
+        <a href="#" class="nav-item" onclick="showSection('search-section', this)"><i class="fa fa-search"></i><span>بحث</span></a>
+        <a href="#" class="nav-item" onclick="showSection('account-section', this)"><i class="fa fa-user"></i><span>الحساب</span></a>
+    </nav>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="adminAuth">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('adminAuth')">&times;</button>
+            <h3>تسجيل الدخول للمدير</h3>
+            <input type="password" id="adminCode" placeholder="أدخل الرمز...">
+            <button class="modal-btn" onclick="checkAuth()">دخول</button>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div class="modal" id="adminPanel">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('adminPanel')">&times;</button>
+            <h3 style="margin-top:0;">لوحة التحكم والإدارة</h3>
+
+            <div class="admin-box">
+                <h4>نشر فيلم / محتوى (رابط أو ملف)</h4>
+                <input type="text" id="movieTitle" placeholder="اسم الفيلم أو المسلسل...">
+
+                <label class="field-label" for="movieCategory">القسم:</label>
+                <select id="movieCategory">
+                    <option value="أفلام أجنبية">أفلام أجنبية</option>
+                    <option value="أفلام حروب">أفلام حروب</option>
+                    <option value="أفلام عراقية">أفلام عراقية</option>
+                    <option value="الأحدث">الأحدث (مجاني)</option>
+                </select>
+
+                <label class="field-label" for="publishSource">طريقة النشر:</label>
+                <select id="publishSource" onchange="togglePublishSource()">
+                    <option value="url">رابط مباشر / يوتيوب</option>
+                    <option value="file">ملف فيديو من الجهاز</option>
+                </select>
+
+                <div id="urlPublishBox">
+                    <input type="url" id="videoUrl" placeholder="https://example.com/movie.mp4 أو رابط يوتيوب">
+                </div>
+                <div id="filePublishBox" style="display:none;">
+                    <input type="file" id="videoFile" accept="video/*">
+                </div>
+
+                <label class="field-label" for="contentType">نوع العرض:</label>
+                <select id="contentType" onchange="togglePaidFields()">
+                    <option value="free">مجاني</option>
+                    <option value="paid">اشتراك (مدفوع)</option>
+                </select>
+
+                <div class="paid-fields" id="paidFields">
+                    <label class="field-label" for="pricePreset">السعر (دينار عراقي):</label>
+                    <select id="pricePreset" onchange="syncCustomPrice()">
+                        <option value="1000">1000 د.ع</option>
+                        <option value="2000">2000 د.ع</option>
+                        <option value="5000">5000 د.ع</option>
+                        <option value="custom">سعر مخصص...</option>
+                    </select>
+                    <input type="number" id="customPrice" placeholder="أدخل السعر بالدينار..." value="1000" style="display:none;">
+
+                    <label class="field-label" for="paymentMethod">طريقة الدفع:</label>
+                    <select id="paymentMethod">
+                        <option value="SuperKey / سوبر كي">SuperKey / سوبر كي</option>
+                        <option value="ZainCash / زين كاش">ZainCash / زين كاش</option>
+                        <option value="MasterCard / ماستر كارد">MasterCard / ماستر كارد</option>
+                    </select>
+
+                    <label class="field-label" for="paymentNumber">رقم الدفع / المحفظة:</label>
+                    <input type="text" id="paymentNumber" value="9647821291268">
+                </div>
+
+                <button class="modal-btn" onclick="uploadMovie()">نشر المحتوى</button>
+            </div>
+
+            <div class="admin-box">
+                <h4>تفعيل وإدارة أزرار التواصل الاجتماعي</h4>
+                <div class="toggle-row">
+                    <span>تفعيل تيليغرام</span>
+                    <input type="checkbox" id="enableTelegram" checked>
+                </div>
+                <input type="url" id="telegramUrl" placeholder="رابط تيليغرام https://t.me/...">
+
+                <div class="toggle-row">
+                    <span>تفعيل فيسبوك</span>
+                    <input type="checkbox" id="enableFacebook" checked>
+                </div>
+                <input type="url" id="facebookUrl" placeholder="رابط فيسبوك https://facebook.com/...">
+
+                <div class="toggle-row">
+                    <span>تفعيل واتساب 1</span>
+                    <input type="checkbox" id="enableWhatsapp1" checked>
+                </div>
+                <input type="url" id="whatsapp1Url" placeholder="https://wa.me/9647821291268">
+
+                <div class="toggle-row">
+                    <span>تفعيل واتساب 2</span>
+                    <input type="checkbox" id="enableWhatsapp2" checked>
+                </div>
+                <input type="url" id="whatsapp2Url" placeholder="https://wa.me/9647732624795">
+
+                <button class="modal-btn" onclick="saveSocialConfig()">حفظ وتفعيل الأزرار</button>
+            </div>
+
+            <div class="admin-box">
+                <h4>تفعيل وإعدادات بدون تعديل الكود (JSON / رابط)</h4>
+                <input type="url" id="remoteConfigUrl" placeholder="رابط ملف JSON خارجي (اختياري)">
+                <button class="modal-btn secondary" onclick="syncRemoteConfig()">جلب وتطبيق من الرابط</button>
+                <input type="file" id="configFileInput" accept=".json,application/json" onchange="importConfigFile(this)">
+                <div class="row-btns">
+                    <button class="modal-btn secondary" onclick="exportConfigFile()">تصدير ملف JSON</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Player Modal -->
+    <div class="modal" id="playerModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closePlayer()">&times;</button>
+            <h3 id="playerTitle" style="margin-top:0;"></h3>
+            <div class="player-wrap" id="playerContainer"></div>
+        </div>
+    </div>
+
+    <!-- User Login Modal -->
+    <div class="modal" id="userAuth">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('userAuth')">&times;</button>
+            <h3>تسجيل الدخول / إنشاء حساب</h3>
+            <input type="text" id="usernameInput" placeholder="اسم المستخدم...">
+            <button class="modal-btn" onclick="loginUser()">تأكيد</button>
+        </div>
+    </div>
+
+    <!-- Subscription Modal -->
+    <div class="modal" id="subscriptionModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('subscriptionModal')">&times;</button>
+            <h3 style="margin-top:0;"><i class="fa fa-lock" style="color: gold;"></i> محتوى باشتراك</h3>
+            <p id="subMovieTitle" style="font-weight:bold; margin:8px 0;"></p>
+            <div class="payment-info-box">
+                <div>السعر: <strong id="subMoviePrice"></strong> دينار عراقي</div>
+                <div>طريقة الدفع: <strong id="subPaymentMethod"></strong></div>
+                <div>رقم التحويل: <strong id="subPaymentNumber" dir="ltr"></strong></div>
+            </div>
+            <a id="subWhatsappLink" href="#" target="_blank" class="whatsapp-btn"><i class="fa-brands fa-whatsapp"></i> تفعيل عبر واتساب</a>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_MOVIES = [
+            { title: 'فيلم أجنبي: مهمة مستحيلة', category: 'أفلام أجنبية', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', img: 'https://picsum.photos/300/200?random=101', paid: false },
+            { title: 'فيلم أجنبي: سباق الليل', category: 'أفلام أجنبية', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4', img: 'https://picsum.photos/300/200?random=102', paid: false },
+            { title: 'فيلم حروب: خط النار', category: 'أفلام حروب', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4', img: 'https://picsum.photos/300/200?random=103', paid: false },
+            { title: 'فيلم حروب: كتيبة الفجر', category: 'أفلام حروب', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4', img: 'https://picsum.photos/300/200?random=104', paid: false },
+            { title: 'فيلم عراقي: حكايات بغداد', category: 'أفلام عراقية', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4', img: 'https://picsum.photos/300/200?random=105', paid: false },
+            { title: 'فيلم عراقي: أزقة الجنوب', category: 'أفلام عراقية', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4', img: 'https://picsum.photos/300/200?random=106', paid: false },
+            { title: 'الفيلم المجاني 1', category: 'الأحدث', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4', img: 'https://picsum.photos/300/200?random=1', paid: false },
+            { title: 'فيلم شائع حصري', category: 'اشتراك', url: '', img: 'https://picsum.photos/300/200?random=2', paid: true, price: '2000', method: 'SuperKey / ZainCash', number: '9647821291268' },
+            { title: 'مسلسل حصري 1', category: 'اشتراك', url: '', img: 'https://picsum.photos/300/200?random=12', paid: true, price: '2000', method: 'SuperKey / ZainCash', number: '9647821291268' }
+        ];
+
+        const DEFAULT_SOCIAL = {
+            telegram: { enabled: true, url: 'https://t.me' },
+            facebook: { enabled: true, url: 'https://facebook.com' },
+            instagram: { enabled: true, url: 'https://instagram.com' },
+            whatsapp1: { enabled: true, url: 'https://wa.me/9647821291268' },
+            whatsapp2: { enabled: true, url: 'https://wa.me/9647732624795' },
+            remoteConfigUrl: ''
+        };
+
+        function getMovies() {
+            try {
+                const raw = localStorage.getItem('salmania_movies');
+                return raw ? JSON.parse(raw) : DEFAULT_MOVIES.slice();
+            } catch (_) {
+                return DEFAULT_MOVIES.slice();
+            }
+        }
+
+        function saveMovies(list) {
+            localStorage.setItem('salmania_movies', JSON.stringify(list));
+        }
+
+        function getSocial() {
+            try {
+                const raw = localStorage.getItem('salmania_social');
+                return raw ? Object.assign({}, DEFAULT_SOCIAL, JSON.parse(raw)) : Object.assign({}, DEFAULT_SOCIAL);
+            } catch (_) {
+                return Object.assign({}, DEFAULT_SOCIAL);
+            }
+        }
+
+        function applySocialUI() {
+            const s = getSocial();
+            const map = [
+                ['social-telegram', s.telegram],
+                ['social-facebook', s.facebook],
+                ['social-instagram', s.instagram],
+                ['social-whatsapp1', s.whatsapp1],
+                ['social-whatsapp2', s.whatsapp2]
+            ];
+            map.forEach(([id, cfg]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.href = cfg.url || '#';
+                el.classList.toggle('disabled', !cfg.enabled);
+            });
+
+            document.getElementById('enableTelegram').checked = !!s.telegram.enabled;
+            document.getElementById('telegramUrl').value = s.telegram.url || '';
+            document.getElementById('enableFacebook').checked = !!s.facebook.enabled;
+            document.getElementById('facebookUrl').value = s.facebook.url || '';
+            document.getElementById('enableWhatsapp1').checked = !!s.whatsapp1.enabled;
+            document.getElementById('whatsapp1Url').value = s.whatsapp1.url || '';
+            document.getElementById('enableWhatsapp2').checked = !!s.whatsapp2.enabled;
+            document.getElementById('whatsapp2Url').value = s.whatsapp2.url || '';
+            document.getElementById('remoteConfigUrl').value = s.remoteConfigUrl || '';
+        }
+
+        function createCard(item) {
+            const card = document.createElement('div');
+            card.className = 'card';
+            const badge = item.paid ? `<span class="price-badge"><i class="fa fa-lock"></i> ${item.price || '2000'} د.ع</span>` : '';
+            card.innerHTML = `${badge}<img src="${item.img || 'https://picsum.photos/300/200'}" alt="${item.title}"><h4>${item.title}</h4><span class="cat-tag">${item.category || ''}</span>`;
+            card.onclick = () => {
+                if (item.paid) {
+                    openSubscriptionModal(item.title, item.price || '2000', item.method || 'SuperKey / ZainCash', item.number || '9647821291268');
+                } else {
+                    openPlayer(item.title, item.url);
+                }
+            };
+            return card;
+        }
+
+        function renderAllMovies() {
+            const movies = getMovies();
+            const buckets = {
+                foreign: document.getElementById('foreign-carousel'),
+                war: document.getElementById('war-carousel'),
+                iraqi: document.getElementById('iraqi-carousel'),
+                latest: document.getElementById('latest-carousel'),
+                popular: document.getElementById('popular-carousel'),
+                subs: document.getElementById('subscriptions-carousel')
+            };
+            Object.values(buckets).forEach(el => { if (el) el.innerHTML = ''; });
+
+            movies.forEach(m => {
+                if (m.paid) {
+                    buckets.subs.appendChild(createCard(m));
+                    buckets.popular.appendChild(createCard(m));
+                } else if (m.category === 'أفلام أجنبية') {
+                    buckets.foreign.appendChild(createCard(m));
+                } else if (m.category === 'أفلام حروب') {
+                    buckets.war.appendChild(createCard(m));
+                } else if (m.category === 'أفلام عراقية') {
+                    buckets.iraqi.appendChild(createCard(m));
+                } else {
+                    buckets.latest.appendChild(createCard(m));
+                }
+            });
+            renderSearch();
+        }
+
+        function toYouTubeEmbed(url) {
+            if (!url) return '';
+            const shortMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]+)/);
+            if (shortMatch) return `https://www.youtube.com/embed/${shortMatch[1]}`;
+            const watchMatch = url.match(/[?&]v=([a-zA-Z0-9_-]+)/);
+            if (watchMatch) return `https://www.youtube.com/embed/${watchMatch[1]}`;
+            return '';
+        }
+
+        function openPlayer(title, url) {
+            document.getElementById('playerTitle').textContent = title;
+            const box = document.getElementById('playerContainer');
+            const yt = toYouTubeEmbed(url);
+            if (yt) {
+                box.innerHTML = `<iframe src="${yt}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+            } else if (url) {
+                box.innerHTML = `<video src="${url}" controls autoplay playsinline></video>`;
+            } else {
+                box.innerHTML = `<p style="color:#aaa;">لا يوجد رابط تشغيل متاح لهذا المحتوى.</p>`;
+            }
+            document.getElementById('playerModal').style.display = 'flex';
+        }
+
+        function closePlayer() {
+            document.getElementById('playerContainer').innerHTML = '';
+            closeModal('playerModal');
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        function openModal(id) {
+            if (id === 'adminPanel') {
+                document.getElementById('adminAuth').style.display = 'flex';
+            } else {
+                document.getElementById(id).style.display = 'flex';
+            }
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        function checkAuth() {
+            const code = document.getElementById('adminCode').value;
+            if (code === '123456789') {
+                document.getElementById('adminAuth').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'flex';
+                document.getElementById('adminCode').value = '';
+            } else {
+                alert('رمز خاطئ');
+            }
+        }
+
+        function togglePublishSource() {
+            const src = document.getElementById('publishSource').value;
+            document.getElementById('urlPublishBox').style.display = src === 'url' ? 'block' : 'none';
+            document.getElementById('filePublishBox').style.display = src === 'file' ? 'block' : 'none';
+        }
+
+        function togglePaidFields() {
+            const type = document.getElementById('contentType').value;
+            document.getElementById('paidFields').style.display = (type === 'paid') ? 'block' : 'none';
+        }
+
+        function syncCustomPrice() {
+            const preset = document.getElementById('pricePreset').value;
+            const customInput = document.getElementById('customPrice');
+            if (preset === 'custom') {
+                customInput.style.display = 'block';
+                customInput.value = '';
+            } else {
+                customInput.style.display = 'none';
+                customInput.value = preset;
+            }
+        }
+
+        function uploadMovie() {
+            const title = document.getElementById('movieTitle').value.trim();
+            const category = document.getElementById('movieCategory').value;
+            const publishSource = document.getElementById('publishSource').value;
+            const contentType = document.getElementById('contentType').value;
+            const fileInput = document.getElementById('videoFile');
+            const urlInput = document.getElementById('videoUrl').value.trim();
+
+            let mediaUrl = '';
+            if (publishSource === 'file') {
+                if (!title || fileInput.files.length === 0) {
+                    alert('يرجى إدخال الاسم واختيار ملف الفيديو');
+                    return;
+                }
+                mediaUrl = URL.createObjectURL(fileInput.files[0]);
+            } else {
+                if (!title || !urlInput) {
+                    alert('يرجى إدخال الاسم ورابط المشاهدة');
+                    return;
+                }
+                mediaUrl = urlInput;
+            }
+
+            const movies = getMovies();
+            const item = {
+                title,
+                category,
+                url: mediaUrl,
+                img: `https://picsum.photos/300/200?random=${Date.now()}`,
+                paid: contentType === 'paid'
+            };
+
+            if (item.paid) {
+                const preset = document.getElementById('pricePreset').value;
+                const price = (preset === 'custom') ? document.getElementById('customPrice').value.trim() : preset;
+                if (!price || Number(price) <= 0) {
+                    alert('يرجى إدخال سعر صحيح');
+                    return;
+                }
+                item.price = price;
+                item.method = document.getElementById('paymentMethod').value;
+                item.number = document.getElementById('paymentNumber').value.trim() || '9647821291268';
+            }
+
+            movies.unshift(item);
+            saveMovies(movies);
+            renderAllMovies();
+            alert('تم نشر المحتوى بنجاح');
+
+            document.getElementById('movieTitle').value = '';
+            document.getElementById('videoUrl').value = '';
+            fileInput.value = '';
+            document.getElementById('contentType').value = 'free';
+            togglePaidFields();
+        }
+
+        function saveSocialConfig() {
+            const current = getSocial();
+            const updated = {
+                telegram: {
+                    enabled: document.getElementById('enableTelegram').checked,
+                    url: document.getElementById('telegramUrl').value.trim() || current.telegram.url
+                },
+                facebook: {
+                    enabled: document.getElementById('enableFacebook').checked,
+                    url: document.getElementById('facebookUrl').value.trim() || current.facebook.url
+                },
+                instagram: current.instagram,
+                whatsapp1: {
+                    enabled: document.getElementById('enableWhatsapp1').checked,
+                    url: document.getElementById('whatsapp1Url').value.trim() || current.whatsapp1.url
+                },
+                whatsapp2: {
+                    enabled: document.getElementById('enableWhatsapp2').checked,
+                    url: document.getElementById('whatsapp2Url').value.trim() || current.whatsapp2.url
+                },
+                remoteConfigUrl: document.getElementById('remoteConfigUrl').value.trim()
+            };
+            localStorage.setItem('salmania_social', JSON.stringify(updated));
+            applySocialUI();
+            alert('تم حفظ وتفعيل أزرار التواصل الاجتماعي');
+        }
+
+        function applyImportedConfig(cfg) {
+            if (!cfg || typeof cfg !== 'object') return;
+            if (cfg.social) {
+                localStorage.setItem('salmania_social', JSON.stringify(Object.assign({}, getSocial(), cfg.social)));
+                applySocialUI();
+            }
+            if (Array.isArray(cfg.movies)) {
+                saveMovies(cfg.movies);
+                renderAllMovies();
+            }
+        }
+
+        async function syncRemoteConfig() {
+            const url = document.getElementById('remoteConfigUrl').value.trim();
+            if (!url) {
+                alert('أدخل رابط ملف JSON أولاً');
+                return;
+            }
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('network');
+                const data = await res.json();
+                applyImportedConfig(data);
+                const s = getSocial();
+                s.remoteConfigUrl = url;
+                localStorage.setItem('salmania_social', JSON.stringify(s));
+                alert('تم تطبيق الإعدادات من الرابط بنجاح');
+            } catch (_) {
+                alert('تعذّر جلب ملف الإعدادات من الرابط');
+            }
+        }
+
+        function importConfigFile(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const data = JSON.parse(reader.result);
+                    applyImportedConfig(data);
+                    alert('تم تفعيل الإعدادات من الملف بنجاح');
+                } catch (_) {
+                    alert('ملف JSON غير صالح');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function exportConfigFile() {
+            const payload = { social: getSocial(), movies: getMovies() };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'salmania-config.json';
+            a.click();
+        }
+
+        function renderSearch() {
+            const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+            const container = document.getElementById('search-results');
+            container.innerHTML = '';
+            const matches = getMovies().filter(m =>
+                (m.title || '').toLowerCase().includes(q) || (m.category || '').toLowerCase().includes(q)
+            );
+            matches.forEach(m => container.appendChild(createCard(m)));
+        }
+
+        function filterCategory(category) {
+            const container = document.getElementById('category-results');
+            container.innerHTML = '';
+            const matches = getMovies().filter(m => m.category === category);
+            if (matches.length === 0) {
+                container.innerHTML = `<p style="color:#aaa; grid-column:span 2;">لا توجد عناصر في قسم ${category}</p>`;
+                return;
+            }
+            matches.forEach(m => container.appendChild(createCard(m)));
+        }
+
+        function loginUser() {
+            const username = document.getElementById('usernameInput').value.trim();
+            if (!username) {
+                alert('يرجى إدخال اسم المستخدم');
+                return;
+            }
+            localStorage.setItem('salmania_user', username);
+            document.getElementById('displayUsername').textContent = username;
+            document.getElementById('userStatus').style.display = 'none';
+            document.getElementById('userInfo').style.display = 'block';
+            closeModal('userAuth');
+            document.getElementById('usernameInput').value = '';
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('salmania_user');
+            document.getElementById('userStatus').style.display = 'block';
+            document.getElementById('userInfo').style.display = 'none';
+        }
+
+        function openSubscriptionModal(title, price, method, number) {
+            document.getElementById('subMovieTitle').textContent = title;
+            document.getElementById('subMoviePrice').textContent = price;
+            document.getElementById('subPaymentMethod').textContent = method;
+            document.getElementById('subPaymentNumber').textContent = number;
+            const savedUser = localStorage.getItem('salmania_user');
+            const userText = savedUser ? ` (اسم المستخدم: ${savedUser})` : '';
+            const message = encodeURIComponent(`مرحباً، أرغب بتفعيل الاشتراك لمشاهدة: ${title} (${price} دينار عراقي) عبر ${method}${userText}.`);
+            document.getElementById('subWhatsappLink').href = `https://wa.me/9647821291268?text=${message}`;
+            openModal('subscriptionModal');
+        }
+
+        function showSection(sectionId, element) {
+            document.querySelectorAll('.page-section').forEach(section => section.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            element.classList.add('active');
+        }
+
+        window.onload = function() {
+            const savedUser = localStorage.getItem('salmania_user');
+            if (savedUser) {
+                document.getElementById('displayUsername').textContent = savedUser;
+                document.getElementById('userStatus').style.display = 'none';
+                document.getElementById('userInfo').style.display = 'block';
+            }
+            applySocialUI();
+            renderAllMovies();
+            const s = getSocial();
+            if (s.remoteConfigUrl) {
+                syncRemoteConfig();
+            }
+        };
+    </script>
+</body>
+</html>
